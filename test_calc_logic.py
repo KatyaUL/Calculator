@@ -69,3 +69,18 @@ class TestDivide:
         """Тест деления на ноль (должно вызвать ValueError)."""
         with pytest.raises(ValueError, match="На ноль делить нельзя"):
             calc_logic.divide(10, 0)
+
+class TestPower:
+    """Тесты для функции возведение в степень."""
+
+    def test_power_positive(self):
+        """Тест возвведение в степень положительный."""
+        assert calc_logic.power(2, 3) == 8
+
+    def test_power_zero(self):
+        """Тест возведение с нулевой степенью"""
+        assert calc_logic.power(5, 0) == 1
+
+    def test_power_negative(self):
+        """Тест возведение с отрицательной степенью"""
+        assert calc_logic.power(2, -1) == 0.5
